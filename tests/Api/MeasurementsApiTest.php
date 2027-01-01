@@ -118,8 +118,10 @@ class MeasurementsApiTest extends TestCase {
 		self::assertSame(401, self::$http->request('POST', 'measurements', ['json' => $this->request(450)])->getStatusCode());
 	}
 
-	public function testLegacyDailyKilocaloriesMigrateOnceToTheSameOwnersLocalDate(): void {
-		$this->insertLegacyDailyKilocalories(self::$userA, 2140.5, '2026-09-15');
+	#[\PHPUnit\Framework\Attributes\TestWith([2140.5])]
+	#[\PHPUnit\Framework\Attributes\TestWith([2140])]
+	public function testLegacyDailyKilocaloriesMigrateOnceToTheSameOwnersLocalDate(int|float $value): void {
+		$this->insertLegacyDailyKilocalories(self::$userA, $value, '2026-09-15');
 		$migration = new Version3006Date20260915140000(self::$db, \OC::$server->get(IDateTimeZone::class));
 		$migration->postSchemaChange($this->createMock(IOutput::class), static function (): never {
 			throw new \LogicException('The migration must not request a schema change.');
@@ -128,7 +130,7 @@ class MeasurementsApiTest extends TestCase {
 		$measurements = $this->ocsData($this->requestAs(self::$userA, 'GET', 'measurements', ['query' => ['from' => '2026-09-15T00:00:00Z', 'to' => '2026-09-16T00:00:00Z']]))['measurements'];
 		self::assertCount(1, $measurements);
 		self::assertSame('kilocalories', $measurements[0]['metricKey']);
-		self::assertEquals(2140.5, $measurements[0]['numericValue']);
+		self::assertEquals($value, $measurements[0]['numericValue']);
 		self::assertSame('2026-09-15T12:00:00Z', $measurements[0]['recordedAt']);
 		self::assertSame([], $this->ocsData($this->requestAs(self::$userA, 'GET', 'daily-values', ['query' => ['date' => '2026-09-15']]))['values']);
 

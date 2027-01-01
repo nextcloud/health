@@ -1,8 +1,6 @@
 import { createApp } from 'vue'
 import HealthDashboardWidget from './components/dashboard/HealthDashboardWidget.vue'
 
-import '@nextcloud/dialogs/style.css'
-
 type DashboardRegistration = {
 	register: (widgetId: string, mount: (element: HTMLElement) => void | Promise<void>) => void
 }

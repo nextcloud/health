@@ -1,6 +1,6 @@
 {
   "name": "health",
-  "version": "3.3.1",
+  "version": "3.3.2",
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
@@ -19,13 +19,13 @@
   "dependencies": {
     "@mdi/js": "^7.4.47",
     "@nextcloud/axios": "^2.6.0",
-    "@nextcloud/dialogs": "^7.5.0",
+    "@nextcloud/dialogs": "^8.0.0",
     "@nextcloud/l10n": "^3.4.1",
     "@nextcloud/router": "^3.2.0",
-    "@nextcloud/vue": "^9.13.1",
-    "chart.js": "^4.5.1",
+    "@nextcloud/vue": "^9.14.1",
+    "chart.js": "^4.6.1",
     "jspdf": "^4.2.1",
-    "vue": "^3.5.42",
+    "vue": "^3.5.44",
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
@@ -34,13 +34,18 @@
     "@nextcloud/stylelint-config": "^3.1.1",
     "@nextcloud/vite-config": "^2.5.2",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.12.0",
+    "eslint": "^10.14.0",
     "typescript": "^5.9.3",
-    "vite": "^7.3.2",
-    "vue-tsc": "^3.3.12"
+    "vite": "^7.3.8",
+    "vue-tsc": "^3.3.14"
   },
   "engines": {
     "node": "^24.0.0",
     "npm": "^11.3.0"
+  },
+  "overrides": {
+    "webdav": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
