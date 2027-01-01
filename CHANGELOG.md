@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.2]
+
+### Fixed
+
+- Preserve whole and fractional kilocalorie values when migrating older SQLite journals.
+
+### Changed
+
+- Update Vue, Nextcloud Vue, Nextcloud Dialogs and Chart.js, and refresh bundled dependencies to address npm audit findings.
+- Update the frontend build and lint tools, Rector and the Nextcloud 33 API definitions.
+
 ## [3.3.1]
 
 ### Fixed

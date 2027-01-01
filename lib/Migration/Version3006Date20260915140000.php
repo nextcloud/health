@@ -47,7 +47,10 @@ class Version3006Date20260915140000 extends SimpleMigrationStep {
 		$id = $this->requiredInt($row, 'id');
 		$userId = $this->requiredString($row, 'user_id');
 		$localDate = $this->requiredString($row, 'local_date');
-		$numericValue = $this->requiredString($row, 'numeric_value');
+		// SQLite can return DECIMAL columns as native integers or floats.
+		$numericValue = isset($row['numeric_value']) && (is_int($row['numeric_value']) || is_float($row['numeric_value']))
+			? (string)$row['numeric_value']
+			: $this->requiredString($row, 'numeric_value');
 		$operationId = $this->operationId($id);
 		if ($this->measurementExists($userId, $operationId)) {
 			return;
